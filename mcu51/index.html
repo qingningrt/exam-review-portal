@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>51 单片机原理与应用 · 期末复习冲刺站</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 移动端遮罩 -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- 左侧固定导航栏 -->
+    <aside id="sidebar" class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">51</div>
+        <div class="brand-text">
+          <h1>51 单片机冲刺站</h1>
+          <p>经典 8051 · 第 1–10 章</p>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="关闭菜单">✕</button>
+      </div>
+
+      <div class="sidebar-progress-card">
+        <div class="progress-header">
+          <span>整体考点掌握度</span>
+          <strong id="sidebar-overall-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="sidebar-overall-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="sidebar-mastered-count" class="progress-sub">已掌握 0 / 24 个页码考点</div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">复习总览</span>
+        </button>
+        <button class="nav-item" data-view="topics">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label">开卷页码索引</span>
+          <span class="nav-badge" id="nav-topics-badge">24</span>
+        </button>
+        <button class="nav-item" data-view="calcLab">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">硬件计算实验室</span>
+          <span class="nav-badge badge-hot">5合1</span>
+        </button>
+        <button class="nav-item" data-view="codeLab">
+          <span class="nav-icon">💻</span>
+          <span class="nav-label">C51 与汇编训练</span>
+        </button>
+        <button class="nav-item" data-view="homeworkBank">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">课程真题题库</span>
+          <span class="nav-badge" id="nav-hw-badge">62</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">🗂️</span>
+          <span class="nav-label">高频记忆闪卡</span>
+          <span class="nav-badge" id="nav-cards-badge">30</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">模拟自测与错题本</span>
+          <span class="nav-badge badge-warn" id="nav-wrong-badge" style="display:none">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="scope-pill">✅ 课堂录音 + 两册PDF + 标答验算</div>
+        <button id="print-checklist-btn" class="btn btn-outline btn-sm btn-block" title="打印当前复习视图或速查表">
+          🖨️ 打印当前页面
+        </button>
+        <a href="../index.html" class="btn btn-ghost btn-sm btn-block" title="返回双课程复习总门户">
+          🏠 返回复习总门户
+        </a>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="打开菜单">☰</button>
+          <div class="global-search-box">
+            <span class="search-icon">🔍</span>
+            <input id="global-search-input" type="search" placeholder="搜索页码、寄存器或考点（如 P187、TMOD、波特率、INT0）" autocomplete="off">
+            <button id="global-search-clear" class="search-clear" style="display:none" aria-label="清空搜索">✕</button>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="export-data-btn" class="btn btn-ghost btn-sm" title="导出学习进度与笔记为 JSON">
+            ⬇️ 导出备份
+          </button>
+          <label class="btn btn-ghost btn-sm import-label" title="从 JSON 文件恢复进度与笔记">
+            ⬆️ 恢复备份
+            <input id="import-data-input" type="file" accept="application/json,.json" hidden>
+          </label>
+          <button id="theme-toggle-btn" class="icon-btn" title="切换深色/浅色主题" aria-label="切换主题">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- 1. 复习总览 -->
+        <section id="view-dashboard" class="view-section active"></section>
+
+        <!-- 2. 开卷翻书与页码索引 -->
+        <section id="view-topics" class="view-section"></section>
+
+        <!-- 3. 硬件计算实验室 -->
+        <section id="view-calcLab" class="view-section"></section>
+
+        <!-- 4. C51 大题 & 汇编寻址训练营 -->
+        <section id="view-codeLab" class="view-section"></section>
+
+        <!-- 5. 课程作业与测试真题库 -->
+        <section id="view-homeworkBank" class="view-section"></section>
+
+        <!-- 6. 高频记忆闪卡 -->
+        <section id="view-flashcards" class="view-section"></section>
+
+        <!-- 7. 模拟自测与错题本 -->
+        <section id="view-quiz" class="view-section"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 原图全屏放大灯箱 -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="题目原图预览">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption">题目原图</span>
+        <button id="lightbox-close-btn" class="btn btn-outline btn-sm" aria-label="关闭预览">✕ 关闭 (ESC)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="题目电路图">
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- 无构建纯静态顺序加载脚本（兼容 file:// 双击直接打开） -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/homeworkData.js"></script>
+  <script defer src="js/modules/calcLab.js"></script>
+  <script defer src="js/modules/codeLab.js"></script>
+  <script defer src="js/modules/homeworkBank.js"></script>
+  <script defer src="js/modules/flashcardsAndQuiz.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
